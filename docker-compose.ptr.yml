@@ -103,6 +103,8 @@ services:
       TC_PLAYERBOT_WORLD_START_ZONE_BOTS: "10"
       TC_PLAYERBOT_WORLD_POOL_MAX: "120"
       TC_PLAYERBOT_HIRE_MODE: "2"          # hired bots, each player chooses (same as the live realm)
+      TC_PLAYERBOT_BG_AUTO_SEED_TYPES: "2,3,1,1157"   # battlegrounds bots queue for, with Darkspear Islands (same as the live realm)
+      TC_PLAYERBOT_BG_AUTO_JOIN_TYPES: "2,3,1,1157"
       # Dynamic respawns as live (docker-compose.yml)
       TC_RESPAWN_DYNAMIC_RATE_CREATURE: ${RESPAWN_RATE_CREATURE:-40}
       TC_RESPAWN_DYNAMIC_MINIMUM_CREATURE: ${RESPAWN_MIN_CREATURE:-60}
