@@ -106,6 +106,12 @@ services:
       # Booty Bay and Ratchet): 2 = each player chooses with `.bot hire on|off`, the add-on's Settings or a broker's gossip;
       # 1 = hired only for everyone; 0 = off (bots for free, the core's default).
       TC_PLAYERBOT_HIRE_MODE: ${BOTS_HIRE_MODE:-2}
+      # Battlegrounds the bots queue for by themselves (BattlemasterList ids): Warsong Gulch 2, Arathi Basin 3, Alterac Valley 1
+      # and Darkspear Islands 1157 (Forever's own; the core's bot script for it is DarkspearIslandsScript). The seeder rotates
+      # through them; the ambient auto-join (Playerbot.Bg.AutoJoin, off unless set) uses the same list. A match a real player
+      # queues for is filled with bots whatever this says.
+      TC_PLAYERBOT_BG_AUTO_SEED_TYPES: ${BOTS_BG_TYPES:-2,3,1,1157}
+      TC_PLAYERBOT_BG_AUTO_JOIN_TYPES: ${BOTS_BG_TYPES:-2,3,1,1157}
       # Dynamic respawns (quest targets, herb and ore nodes; README): bots count as players in a zone. The core's default
       # (rate 10, floor 10 s) made a zone with one player and ~40 bots respawn 4x as fast, mobs back in 10 s. Calmer:
       # unchanged up to 40 in a zone, 2x at 80, never under 60 s for mobs and 120 s for herbs, ore and quest objects.
