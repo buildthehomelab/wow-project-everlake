@@ -41,7 +41,7 @@ services:
       - ./sql/everlake:/ptr/sql:ro   # the ruleset cards (ptr-setup.sh cards)
 
   ptr-mmaps:
-    image: everlake-trinitycore:ptr-${PTR_TC_COMMIT:-cc5cdceac8699864d9390a5b313fcc842e1805fd}-${PTR_WORLD_DATA_COMMIT:-435c885a29d0790b9f37cd3d8faabb1c2cb34199}-5fdf8017
+    image: everlake-trinitycore:ptr-${PTR_TC_COMMIT:-cc5cdceac8699864d9390a5b313fcc842e1805fd}-${PTR_WORLD_DATA_COMMIT:-496f62edd5a8bec8b99c314b8574aef59976708c}-5fdf8017
     pull_policy: never   # built by worldserver-ptr
     restart: "no"
     entrypoint: ["/usr/local/bin/extract.sh"]
@@ -61,12 +61,12 @@ services:
         TC_COMMIT: ${PTR_TC_COMMIT:-cc5cdceac8699864d9390a5b313fcc842e1805fd}
         # the world import to try next (wow-everlake-world-data). Its own variable: .env's WORLD_DATA_COMMIT is the live
         # realm's and must not hold the PTR back. promote.sh then takes this image, world data included, live.
-        WORLD_DATA_COMMIT: ${PTR_WORLD_DATA_COMMIT:-435c885a29d0790b9f37cd3d8faabb1c2cb34199}
+        WORLD_DATA_COMMIT: ${PTR_WORLD_DATA_COMMIT:-496f62edd5a8bec8b99c314b8574aef59976708c}
         PLAYERBOTS: "1"
         # this repository's own files in the image (tools/ci/image-rev.sh --write keeps it and the tags in step)
         IMAGE_REV: "5fdf8017"
         BUILD_JOBS: ${PTR_BUILD_JOBS:-32}
-    image: everlake-trinitycore:ptr-${PTR_TC_COMMIT:-cc5cdceac8699864d9390a5b313fcc842e1805fd}-${PTR_WORLD_DATA_COMMIT:-435c885a29d0790b9f37cd3d8faabb1c2cb34199}-5fdf8017
+    image: everlake-trinitycore:ptr-${PTR_TC_COMMIT:-cc5cdceac8699864d9390a5b313fcc842e1805fd}-${PTR_WORLD_DATA_COMMIT:-496f62edd5a8bec8b99c314b8574aef59976708c}-5fdf8017
     command: ["worldserver"]
     networks: [everlake]
     restart: unless-stopped
@@ -82,7 +82,7 @@ services:
       DB_USER: ${DB_USER:-trinity}
       DB_PASSWORD: ${DB_PASSWORD:?set DB_PASSWORD in .env}
       MMAP_PATHFINDING: "1"   # the bots walk on the navigation meshes
-      IMAGE_TAG: ptr-${PTR_TC_COMMIT:-cc5cdceac8699864d9390a5b313fcc842e1805fd}-${PTR_WORLD_DATA_COMMIT:-435c885a29d0790b9f37cd3d8faabb1c2cb34199}-5fdf8017
+      IMAGE_TAG: ptr-${PTR_TC_COMMIT:-cc5cdceac8699864d9390a5b313fcc842e1805fd}-${PTR_WORLD_DATA_COMMIT:-496f62edd5a8bec8b99c314b8574aef59976708c}-5fdf8017
       CLIENT_BUILD: ${CLIENT_BUILD:-}
       PLAYERBOT_DB: playerbot_ptr   # the entrypoint loads the bots' schema into it on the first start
       AHBOT_TSM_REGION: ${AHBOT_TSM_REGION:-us}   # auction house bot prices from TSM's WoW Forever data (docker-compose.yml)
