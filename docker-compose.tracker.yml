@@ -69,12 +69,12 @@ services:
   tracker:
     build:
       # the fork at a pinned commit (bump on purpose, like the core)
-      context: https://github.com/buildthehomelab/wow-forever-tracker.git#${TRACKER_COMMIT:-5f7eb507d2465ad6e82f05dd0946448f730ff510}
+      context: https://github.com/buildthehomelab/wow-forever-tracker.git#${TRACKER_COMMIT:-397e221b8b68af1062aa845c2a3026bb10e51747}
       # kept in the image and shown in the website's footer after the version: which commit is running can be read
       # off the page
       args:
-        FT_COMMIT: ${TRACKER_COMMIT:-5f7eb507d2465ad6e82f05dd0946448f730ff510}
-    image: forever-tracker:${TRACKER_COMMIT:-5f7eb507d2465ad6e82f05dd0946448f730ff510}
+        FT_COMMIT: ${TRACKER_COMMIT:-397e221b8b68af1062aa845c2a3026bb10e51747}
+    image: forever-tracker:${TRACKER_COMMIT:-397e221b8b68af1062aa845c2a3026bb10e51747}
     networks: [everlake]
     restart: unless-stopped
     depends_on:
