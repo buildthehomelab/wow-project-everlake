@@ -103,7 +103,8 @@ The bots need three things the server didn't before:
 1. **Their database** (`playerbot`): the `bots-init` service creates it before worldserver starts
    (`docker/mysql-init/02-playerbot.sh`), and worldserver fills it on its first start with the bots.
 2. **Navigation meshes** (`data/mmaps`): the PTR app builds them when there are none (`ptr-mmaps`), or
-   `MMAPS_ONLY=1 docker compose run --rm extractor` (long: tens of minutes on many cores).
+   `MMAPS_ONLY=1 docker compose run --rm extractor` (long: tens of minutes on many cores). For a few new maps only:
+   `MMAPS_ONLY=1 MMAPS_MAPS="2981 3052" docker compose run --rm extractor` (after a full extract gave them terrain).
 3. **`MMAP_PATHFINDING=1`** in `.env`, so worldserver loads them. Without 2 and 3 the bots stand still, and
    worldserver says so at start.
 
