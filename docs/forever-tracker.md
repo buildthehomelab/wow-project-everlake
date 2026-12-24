@@ -696,3 +696,7 @@ first, so the next visit begins past it instead of stopping on the same page aga
 Since fork `46111543`: a ForeverChanges visit never asks for the client's transmog placeholder item pages
 (`/item/<id>/transmog-ui-…`): the site refuses them (403), and each one stopped a visit of its own (#193). Any other
 refusal still stops the visit.
+
+Since fork `6069f84a`: what the core's scripts do is read again from core b36369c2a0 (ForeverCore 0.1.44), so Hyjal
+Summit's bosses and the new raids' fights no longer read as missing (#306). The image analyses again on its first start
+(analysis=51).
