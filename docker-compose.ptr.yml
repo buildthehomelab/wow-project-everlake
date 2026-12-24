@@ -41,7 +41,7 @@ services:
       - ./sql/everlake:/ptr/sql:ro   # the ruleset cards (ptr-setup.sh cards)
 
   ptr-mmaps:
-    image: everlake-trinitycore:ptr-${PTR_TC_COMMIT:-3e5e18b833da06be3f335558f0993e5dedf0929e}-${PTR_WORLD_DATA_COMMIT:-6d70806930c0b004041fd2bb8221661eaa37823f}-b8475683
+    image: everlake-trinitycore:ptr-${PTR_TC_COMMIT:-3e5e18b833da06be3f335558f0993e5dedf0929e}-${PTR_WORLD_DATA_COMMIT:-6d70806930c0b004041fd2bb8221661eaa37823f}-fc339acf
     pull_policy: never   # built by worldserver-ptr
     restart: "no"
     entrypoint: ["/usr/local/bin/extract.sh"]
@@ -64,9 +64,9 @@ services:
         WORLD_DATA_COMMIT: ${PTR_WORLD_DATA_COMMIT:-6d70806930c0b004041fd2bb8221661eaa37823f}
         PLAYERBOTS: "1"
         # this repository's own files in the image (tools/ci/image-rev.sh --write keeps it and the tags in step)
-        IMAGE_REV: "b8475683"
+        IMAGE_REV: "fc339acf"
         BUILD_JOBS: ${PTR_BUILD_JOBS:-32}
-    image: everlake-trinitycore:ptr-${PTR_TC_COMMIT:-3e5e18b833da06be3f335558f0993e5dedf0929e}-${PTR_WORLD_DATA_COMMIT:-6d70806930c0b004041fd2bb8221661eaa37823f}-b8475683
+    image: everlake-trinitycore:ptr-${PTR_TC_COMMIT:-3e5e18b833da06be3f335558f0993e5dedf0929e}-${PTR_WORLD_DATA_COMMIT:-6d70806930c0b004041fd2bb8221661eaa37823f}-fc339acf
     command: ["worldserver"]
     networks: [everlake]
     restart: unless-stopped
@@ -82,7 +82,7 @@ services:
       DB_USER: ${DB_USER:-trinity}
       DB_PASSWORD: ${DB_PASSWORD:?set DB_PASSWORD in .env}
       MMAP_PATHFINDING: "1"   # the bots walk on the navigation meshes
-      IMAGE_TAG: ptr-${PTR_TC_COMMIT:-3e5e18b833da06be3f335558f0993e5dedf0929e}-${PTR_WORLD_DATA_COMMIT:-6d70806930c0b004041fd2bb8221661eaa37823f}-b8475683
+      IMAGE_TAG: ptr-${PTR_TC_COMMIT:-3e5e18b833da06be3f335558f0993e5dedf0929e}-${PTR_WORLD_DATA_COMMIT:-6d70806930c0b004041fd2bb8221661eaa37823f}-fc339acf
       CLIENT_BUILD: ${CLIENT_BUILD:-}
       PLAYERBOT_DB: playerbot_ptr   # the entrypoint loads the bots' schema into it on the first start
       AHBOT_TSM_REGION: ${AHBOT_TSM_REGION:-us}   # auction house bot prices from TSM's WoW Forever data (docker-compose.yml)
