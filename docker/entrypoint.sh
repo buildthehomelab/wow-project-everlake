@@ -28,12 +28,14 @@ OVERRIDES="$ROOT/overrides"
 # carries; build_info: core auth update 2026_11_26_01) and 71309 (2026-12-05, the same game data as 71139; its login needs
 # the core's ProtobufJSON unknown-field skip; build_info: core auth update 2026_12_06_01) and 71346 (2026-12-09, the first
 # raids: 84 tables change rows, no layout or map file; build_info: core auth update 2026_12_09_00) and 71427 (after
-# 2026-12-12: 65 tables change rows, no layout or map file; build_info: core auth update 2026_12_15_00). The realms stay on 71091 until every image in use lets 71091 in
+# 2026-12-12: 65 tables change rows, no layout or map file; build_info: core auth update 2026_12_15_00) and 71542
+# (2026-12-18; build_info: core auth update 2026_12_18_95) and 71619 (2026-12-23: 76 tables change rows against 71427,
+# no layout or map file; build_info: core auth update 2026_12_23_95). The realms stay on 71091 until every image in use lets 71091 in
 # (a realm move moves every realm of the shared login database). They use the same
 # table layouts and map files, and message numbers are chosen per connection from the client's build. bnetserver and
 # every worldserver accept these builds too (Realm.AlsoAcceptBuilds, comma-separated). An image without 70959 in this
 # list turns 70959 clients away once the realms have moved, until it is replaced.
-ALSO_ACCEPT_BUILDS="70790,70862,70888,70938,70959,71037,71139,71309,71346,71427"
+ALSO_ACCEPT_BUILDS="70790,70862,70888,70938,70959,71037,71139,71309,71346,71427,71542,71619"
 # Realm 1's world port. 8085 by default; another one when the host already runs a server on 8085 (e.g. beside Evermore)
 : "${WORLD_PORT:=8085}"
 : "${LOGIN_HOSTNAME:=trinity.actual.battle.net}"
